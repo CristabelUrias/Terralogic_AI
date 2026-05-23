@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+
+          image: terralogic-backend:latest
+
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: DATABASE_URL
+              value: postgresql://terralogic:terralogic123@postgres:5432/terralogic
+
+            - name: JWT_SECRET_KEY
+              value: terra_logic_secret
+
+            - name: JWT_ALGORITHM
+              value: HS256
+
+            - name: JWT_ACCESS_TOKEN_EXPIRE_MINUTES
+              value: "60"
+
+            - name: GEMINI_API_KEY
+              value: AIzaSyCADlTPljFwR_y_9IgkkjyufnXw-03UPAI
+
+            - name: GMAIL_USER
+              value: TerraLogicSV@gmail.com
+
+            - name: GMAIL_PASSWORD
+              value: yefy eosd tswb vrbn
