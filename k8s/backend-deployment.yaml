@@ -41,7 +41,7 @@ spec:
               value: "60"
 
             - name: GEMINI_API_KEY
-              value: AIzaSyCADlTPljFwR_y_9IgkkjyufnXw-03UPAI
+              value: TU_API_KEY
 
             - name: GMAIL_USER
               value: TerraLogicSV@gmail.com
